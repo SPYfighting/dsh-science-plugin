@@ -61,10 +61,15 @@ describe('T0 红灯：Action Cards Host + Client 有效组合', () => {
     for (const row of [host, client]) {
       const disabled = new Function('ctx', 'return ' + row.disabled)
       const ctxOf = data => ({ [Symbol.for('cordis.entry')]: { parent: { data } } })
-      assert.equal(disabled(ctxOf(rows)), false)
+      const web = { name: '@deepseek-ai/dsh-web-app' }
+      assert.equal(disabled(ctxOf(rows)), true)
+      assert.equal(disabled(ctxOf([...rows, { ...web, disabled: true }])), true)
+      assert.equal(disabled(ctxOf([...rows, web])), false)
       for (const enabled of [true, false]) {
-        assert.equal(disabled(ctxOf([...rows, { name: row.name, id: 'native', disabled: !enabled }])), true)
+        assert.equal(disabled(ctxOf([...rows, web, { name: row.name, id: 'native', disabled: !enabled }])), true)
       }
+      const other = row === host ? client : host
+      assert.equal(disabled(ctxOf([...rows, web, { name: other.name, id: 'native' }])), false)
     }
   })
 

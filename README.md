@@ -26,26 +26,26 @@
 
 ## 安装与入口
 
-科研工作台支持 DSH 0.2.2（从 rc.3 起）和 0.2.3（从 alpha.2 起）。0.15.0 的长期课题场景在 rc.5 和 alpha.2 上验收，覆盖任务分页、主张复核、修订导出和旧项目恢复。rc.3、rc.5 使用工具确认卡，alpha.2 复用宿主内置确认卡。已安装旧版的用户可以用下面的命令升级。
+科研工作台支持 DSH 0.2.2（从 rc.3 起）和 0.2.3（从 alpha.2 起）。0.15.0 的长期课题场景在 rc.5 和 alpha.2 上验收，覆盖任务分页、主张复核、修订导出和旧项目恢复。rc.3、rc.5 使用工具确认卡，alpha.2 和 alpha.3 复用宿主内置确认卡。纯命令行配置不加载 Web 确认卡。已安装旧版的用户可以用下面的命令升级。
 
-**推荐使用 DSH 自带的插件管理器。** 在桌面版或 Web 版打开 **插件 → 添加插件**，输入 `dsh-science-plugin@0.15.0`，点击 **安装 → 立即启用**。[DSH 官方插件管理器说明](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/ui-plugin-manager/README.zh.md)
+**推荐使用 DSH 自带的插件管理器。** 在桌面版或 Web 版打开 **插件 → 添加插件**，输入 `dsh-science-plugin@0.15.1`，点击 **安装 → 立即启用**。[DSH 官方插件管理器说明](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/packages/client/ui-plugin-manager/README.zh.md)
 
 **命令行安装。** 在使用 DSH Web 的机器上运行下面一条命令，再重启正在运行的 `dsh web`。如果使用自建的配置，将 `web` 换成对应的 profile 名称。[DSH 官方插件发布与安装说明](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/develop/basic/publish.zh.md)
 
 ```bash
-dsh plugin --profile web add dsh-science-plugin@0.15.0
+dsh plugin --profile web add dsh-science-plugin@0.15.1
 ```
 
 需要跟随 npm 最新稳定版时，可运行 `dsh plugin --profile web add dsh-science-plugin@latest`。已经安装的环境可在 DSH 插件管理器中升级，或重新执行安装命令。
 
-**从 GitHub 安装。** 可以安装对应版本的源码，或从 [v0.15.0 发布页](https://github.com/SPYfighting/dsh-science-plugin/releases/tag/v0.15.0) 下载 `dsh-science-plugin-0.15.0.tgz` 后在下载目录安装。两种方式任选一种。
+**从 GitHub 安装。** 可以安装对应版本的源码，或从 [v0.15.1 发布页](https://github.com/SPYfighting/dsh-science-plugin/releases/tag/v0.15.1) 下载 `dsh-science-plugin-0.15.1.tgz` 后在下载目录安装。两种方式任选一种。
 
 ```bash
 # 发布标签
-dsh plugin --profile web add git+https://github.com/SPYfighting/dsh-science-plugin.git#v0.15.0
+dsh plugin --profile web add git+https://github.com/SPYfighting/dsh-science-plugin.git#v0.15.1
 
 # 已下载的发布包
-dsh plugin --profile web add ./dsh-science-plugin-0.15.0.tgz
+dsh plugin --profile web add ./dsh-science-plugin-0.15.1.tgz
 ```
 
 **在 DSH「发现」中浏览。** 在 **插件 → 实验性插件** 启用 **自定义插件索引**。打开 **发现 → 添加索引源**，粘贴下面的地址，再搜索“科研工作台”并安装。[DSH 官方索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/user/guide/plugin-market.zh.md)
@@ -100,8 +100,8 @@ https://raw.githubusercontent.com/SPYfighting/dsh-science-plugin/master/index.js
 
 ## 项目文档
 
-- [功能规格说明](https://github.com/SPYfighting/dsh-science-plugin/blob/v0.15.0/docs/SPEC.md)（§24 起为对话优先架构）
-- [开发日志](https://github.com/SPYfighting/dsh-science-plugin/blob/v0.15.0/docs/DEVLOG.md)
+- [功能规格说明](https://github.com/SPYfighting/dsh-science-plugin/blob/v0.15.1/docs/SPEC.md)（§24 起为对话优先架构）
+- [开发日志](https://github.com/SPYfighting/dsh-science-plugin/blob/v0.15.1/docs/DEVLOG.md)
 - [科研团队协作示例](docs/recipes/agent-teams-science.md)
 
 ## 设计参考

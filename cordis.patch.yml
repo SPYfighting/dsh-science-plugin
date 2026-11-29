@@ -1,11 +1,11 @@
 - insert:
     - id: dsh-science
       name: dsh-science-plugin
-    # Older Web profiles lack one or both card entries. Honor any host-configured
-    # entry (including disabled entries) and only supply the missing component.
+    # Only fill missing entries in a Web profile. Honor host-configured card entries,
+    # including explicitly disabled ones. CLI profiles have no card UI.
     - id: dsh-science-legacy-cards-host
       name: '@deepseek-ai/dsh-action-cards'
-      disabled: !!js "ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-action-cards' && row.id !== 'dsh-science-legacy-cards-host')"
+      disabled: !!js "!ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-web-app' && row.disabled !== true) || ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-action-cards' && row.id !== 'dsh-science-legacy-cards-host')"
     - id: dsh-science-legacy-cards-client
       name: '@deepseek-ai/dsh-client-ui-action-cards'
-      disabled: !!js "ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-client-ui-action-cards' && row.id !== 'dsh-science-legacy-cards-client')"
+      disabled: !!js "!ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-web-app' && row.disabled !== true) || ctx[Symbol.for('cordis.entry')].parent.data.some(row => row.name === '@deepseek-ai/dsh-client-ui-action-cards' && row.id !== 'dsh-science-legacy-cards-client')"
