@@ -23,6 +23,18 @@
       },
       "versions": [
         {
+          "version": "0.15.1",
+          "publishTimestamp": 1795928147,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/SPYfighting/dsh-science-plugin",
+            "commit": "820e24506aa5e675a3484164ef0a9d876d066a2c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
+          }
+        },
+        {
           "version": "0.15.0",
           "publishTimestamp": 1795744873,
           "source": {
